@@ -1,0 +1,628 @@
+<!doctype html>
+<html>
+<head>
+    <meta http-equiv="Content-type" content="text/html; charset=utf-8" />
+    <style>
+        * {
+            -webkit-box-sizing: border-box;
+            -moz-box-sizing: border-box;
+            box-sizing: border-box;
+        }
+
+        html {
+            -webkit-tap-highlight-color: transparent;
+            position: relative;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: 'Elsevier Sans', Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.42857;
+            color: #333333;
+            min-width: 1170px;
+            background-color: #F5F5F5;
+            margin: 0 0 110px 0;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 110px;
+        }
+
+        .container {
+            margin-right: auto;
+            margin-left: auto;
+            padding-left: 15px;
+            padding-right: 15px;
+            width: 1170px;
+            max-width: none !important;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            min-width: 1170px;
+            height: 110px;
+            border-top: solid 2px #E9711C;
+            padding-top: 15px;
+            background: #FFF;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+
+        .container-fluid {
+            margin-right: auto;
+            margin-left: auto;
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+
+        .els-bar {
+            margin-bottom: 26px;
+            padding-top: 26px;
+            padding-bottom: 9px;
+            height: 80px;
+            background-color: #fff;
+        }
+
+        .els-heading {
+            margin-top: -28px;
+            background-color: #007398;
+            padding: 16px;
+            margin-bottom: 32px;
+        }
+
+        .card {
+            background: #fff;
+            box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.1);
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 16px;
+        }
+
+        .row {
+            margin-left: -15px;
+            margin-right: -15px;
+        }
+
+        .row:after {
+            clear: both;
+        }
+
+        .row:before, .row:after {
+            content: " ";
+            display: table;
+        }
+
+        h1 {
+            margin: 0;
+            color: #FFF;
+            font-size: 30px;
+            font-weight: 500;
+            line-height: 1.1;
+        }
+
+        h3 {
+            font-family: inherit;
+            font-weight: 500;
+            font-size: 24px;
+            line-height: 1.1;
+            color: #333333;
+            margin-bottom: 14px;
+            font-weight: bold;
+        }
+
+        p {
+            margin: 0 0 14px;
+        }
+
+        dl {
+            margin-top: 0;
+            margin-bottom: 28px;
+        }
+
+        .card dl {
+            margin-bottom: 0;
+        }
+
+        hr {
+            margin-top: 16px;
+            margin-bottom: 16px;
+            border: 0;
+            border-top: 1px solid #eeeeee;
+            height: 0;
+            overflow: hidden;
+            box-sizing: content-box;
+        }
+
+        dt {
+            float: left !important;
+            width: auto !important;
+            clear: left !important;
+            text-align: right !important;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        dd:not(.price-alignment) {
+            margin-left: 300px !important;
+            margin-bottom: 0 !important;
+        }
+
+        dt, dd {
+            line-height: 1.42857;
+        }
+
+        ul {
+            margin-top: 0;
+            margin-bottom: 14px;
+            padding-left: 32px;
+        }
+
+        ul .els-list-bullet {
+            list-style: none;
+            margin-left: 1rem;
+            position: relative;
+            margin-top: 14px;
+            padding-left: 6px;
+        }
+
+        ul .els-list-bullet::before {
+            color: #E9711C;
+            font-weight: 700;
+            position: absolute;
+            content: '•';
+            left: -2rem;
+            top: -.125rem;
+        }
+
+        .col-xs-2 {
+            width: 16.66667%;
+        }
+
+        .col-xs-4 {
+            width: 33.33333%;
+        }
+        .col-xs-6 {
+            width: 50%;
+        }
+        .col-xs-8 {
+            width: 66.66667%;
+        }
+
+        .col-xs-10 {
+            width: 83.33333%;
+        }
+
+        .col-xs-12 {
+            width: 100%;
+        }
+
+        .col-xs-2, .col-xs-4, .col-xs-6, .col-xs-8, .col-xs-10, .col-xs-12 {
+            float: left;
+            position: relative;
+            min-height: 1px;
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+
+        .col-xs-offset-1 {
+            margin-left: 8.33333%;
+        }
+
+        .text-muted {
+            color: #777777;
+        }
+
+        .section {
+            padding-bottom: 16px;
+            padding-top: 16px;
+        }
+
+        .price-alignment {
+            text-align: right;
+        }
+
+        .amtvalue {
+            color: #000;
+            font-weight: bold;
+        }
+
+        .footer img.relx-logo {
+            width: 118px;
+            float: right !important;
+            vertical-align: middle;
+            border: 0;
+        }
+
+        .footer .row > div:last-child {
+            bottom: 15px;
+            position: absolute;
+            right: 0;
+        }
+
+        .footer .row {
+            position: relative;
+        }
+
+        .els-display-text {
+            color: #007398;
+            -webkit-hyphens: manual;
+            -moz-hyphens: manual;
+            hyphens: manual;
+            padding-top: 16px;
+            font-size: 20px;
+        }
+
+        .no-top-padding {
+            padding-top: 0;
+        }
+
+        .small {
+            font-size: 85%;
+        }
+
+        .pull-right {
+            float: right !important;
+        }
+
+        .no-right-padding {
+            padding-right: 0;
+        }
+
+        .no-left-padding {
+            padding-left: 0;
+        }
+
+        .wraptext {
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .hr-medium {
+            height: 2px;
+            background-color: black;
+        }
+
+        .els-external-link:after, .externalText a:after {
+            content: "⬈";
+            top: 0.4rem;
+            margin-left: .296rem;
+            color: #b9b9b9;
+        }
+        .els-external-link:hover:after, .externalText a:hover:after {
+            color: #E9711C;
+        }
+
+        .els-external-link.els-small-body:before, .externalText a.els-small-body:before {
+            top: 0.3rem;
+            line-height: 80%;
+        }
+
+        .header-row {
+            margin-top: 10px;
+        }
+        .header-row .sort-order {
+            display: inline-block;
+            line-height: 70%;
+            position: relative;
+            top: 3px;
+        }
+
+        .header-row .els-checkbox {
+            top: 3px;
+        }
+        .header-row .els-checkbox label {
+            color: #007398;
+        }
+
+        #totalPaymentDueCard {
+            border: 1px solid #c0c0c0;
+            padding: 0.35em 0.625em 0.75em;
+        }
+
+        #totalPaymentDue h4 {
+            font-size: 20px;
+            margin-top: 14px;
+            margin-bottom: 14px;
+        }
+
+        #totalPaymentDue #paymentBreakdown {
+            margin-bottom: 20px;
+        }
+
+        #totalPaymentDue #taxInformation {
+            display:flex;
+        }
+        #totalPaymentDue #taxInformation p {
+            text-align: left;
+            font-size: 11px;
+            margin: 0px;
+        }
+
+        #totalPaymentDue #taxInformation img {
+            height: 16px;
+            width: 16px;
+            margin-right:5px
+        }
+
+        #totalPaymentDue #taxInformation + hr {
+            clear: both;
+        }
+
+        #totalPaymentDue .money-amount,
+        #totalPaymentDue .currency {
+            font-size: 16px;
+            color: #323232;
+        }
+
+        #totalPaymentDue .footnote-text .money-amount,
+        #totalPaymentDue .footnote-text .currency {
+            font-size: 11px;
+        }
+
+        #totalPaymentDue p.footnote-text {
+            font-size: 11px;
+            clear: both;
+        }
+
+        #totalPaymentDue #totalPriceAmount .person,
+        #totalPaymentDue #totalPriceAmount .society {
+            width: 3em;
+            height: 2em;
+            margin-left: 3px;
+        }
+
+        a:focus {
+            color: #E9711C;
+            text-decoration: none;
+            border-bottom: #E9711C 2px solid;
+        }
+
+        #priceExcludingTaxesText, #societyAgreementDiscountText, #toPayText {
+            margin: 14px 0 0 0;
+        }
+
+        .price-underline {
+            margin-top: 16px;
+        }
+
+        .invoice-label {
+            font-size: 14px;
+            color: #323232;
+            text-align: right;
+            margin-top: 16px;
+        }
+
+        #discountLabel {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .on-validation-sub-text {
+            color: #323232;
+            font-size: 18px;
+        }
+
+        .to-pay {
+            color: #323232;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 16px;
+        }
+    </style>
+</head>
+<body>
+
+
+
+<div class="container-fluid">
+    <div class="row els-bar">
+        <div class="col-xs-12">
+            <a id="logoLink" href="https://7cqj1g8n.r.eu-west-1.awstrack.me/L0/https:%2F%2Fwww.elsevier.com/1/010201a24fe502a1-e949fd29-8953-4786-8acf-08d10888213c-000000/tXybDIPGKOT8QH80FPg_C4xoxH0=473"><img class="els-logo" src="https://authors.elsevier.com/authorform/assets/static/img/elsevier.svg" alt="Elsevier Logo"/></a>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    <div class="row els-heading">
+        <div class="col-xs-12">
+            <h1>
+                Rights and Access
+            </h1>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-xs-10 col-xs-offset-1">
+
+            <div class="card col-xs-12">
+                <div class="row">
+                    <div class="col-xs-12 els-display-text">
+                        Informational Framing and Public Preferences for Funding High-Cost Cancer Medicines in Finland
+                    </div>
+                </div>
+
+                <dl>
+                    <dt>Corresponding author</dt>
+                    <dd>
+                        Dr. Hector Bahamonde
+                    </dd>
+
+                    <dt>E-mail address</dt>
+                    <dd>
+                        hector.bahamonde@utu.fi
+                    </dd>
+
+                    <dt>Journal</dt>
+                    <dd>
+                        Social Science & Medicine
+                    </dd>
+
+                        <dt>Article number</dt>
+                        <dd>
+                            120112
+                        </dd>
+
+                    <dt>Our reference</dt>
+                    <dd>
+                        SSM_120112
+                    </dd>
+
+                    <dt>PII</dt>
+                    <dd>
+                        S0277-9536(26)01190-1
+                    </dd>
+                        <dt>DOI</dt>
+                        <dd>
+                            <a href="https://7cqj1g8n.r.eu-west-1.awstrack.me/L0/https:%2F%2Fdoi.org%2F10.1016%2Fj.socscimed.2026.120112/1/010201a24fe502a1-e949fd29-8953-4786-8acf-08d10888213c-000000/tt75xHf2UchHCkUckCJb8i0-mDY=473" target="_blank">10.1016/j.socscimed.2026.120112</a>
+                        </dd>
+                </dl>
+            </div>
+
+
+                <div class="col-xs-4 els-small-body no-heading pull-right sticky no-right-padding">
+                    <div class="card col-xs-12" id="totalPaymentDueCard">
+                        <div id="totalPaymentDue">
+                                <h4><strong>Total payment due</strong></h4>
+                                <p id="priceExcludingTaxesText" class="invoice-label">Price (excluding taxes)</p>
+                                <dl id="listPrice">
+                                    <dt class="col-xs-6 no-left-padding"></dt>
+                                    <dd class="price-alignment"><span class='currency'>EUR </span><span class='money-amount'>3,700.00</span></dd>
+                                </dl>
+                                            <p id="centrallyFundedAgreementDiscountText" class="text-right small">Institutional Agreement Discount</p>
+                                <dl id="centrallyFundedAgreementDiscount">
+                                    <dt class="col-xs-6 no-left-padding society">
+                                        <img src="https://authors.elsevier.com/authorform/img/institution.svg">
+                                    </dt>
+                                    <dd class="price-alignment" id="apc-centrally-funded"><b id="minus">-</b><span class='currency'>EUR </span><span class='money-amount'>3,700.00</span></dd>
+                                </dl>
+                                <hr class="hr-medium"/>
+                                <p id="toPayText" class="invoice-label"><span class="to-pay">To pay</span> <span class="on-validation-sub-text">(on validation)</span></p>
+                                <dl id="authorAmount">
+                                    <dt class="col-xs-6 no-left-padding person">
+                                        <img src="https://authors.elsevier.com/authorform/img/person.svg">
+                                    </dt>
+                                    <dd class="price-alignment" id="apc-author"><span class='currency'>EUR </span><span class='money-amount'>0.00</span></dd>
+                                </dl>
+                                <div class="section">
+
+                                        <p class="small">*If your institution cannot confirm your affiliation, you will receive a full price invoice for <span class="amtvalue money"><span class='currency'>EUR </span><span class='money-amount'>3,700.00</span></span> (ex. VAT). Within 2 weeks of receiving an invoice, you may contact <a href= "https://7cqj1g8n.r.eu-west-1.awstrack.me/L0/https:%2F%2Fservice.elsevier.com%2Fapp%2Fcontact%2Fsupporthub%2Fpublishing%2F/1/010201a24fe502a1-e949fd29-8953-4786-8acf-08d10888213c-000000/qbUSkB30bA76yK4ih_vLecPoq2c=473" target= "_blank ">Researcher Support</a> to publish free of charge under the Subscription model.<br><br>
+<b><a href= "https://7cqj1g8n.r.eu-west-1.awstrack.me/L0/https:%2F%2Fwww.elsevier.com%2Fopen-access%2Fagreements/1/010201a24fe502a1-e949fd29-8953-4786-8acf-08d10888213c-000000/muThFK5OHsYTHfUGapqRZUzfwFI=473 " target= "_blank ">University of Turku and Elsevier Agreement</a></b></p>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            <div class="card col-xs-8">
+                <h3>
+                    Order Confirmation
+                </h3>
+
+                <div>
+
+                        <p>
+                            Thank you for taking the time to complete the Rights and Access form.
+                        </p>
+                    <div>
+                        <strong>Order number</strong>
+                        <p>OACSRSSM1201120</p>
+                    </div>
+                    <div>
+                        <strong>Order date</strong>
+                        <p>7 December 2026</p>
+                    </div>
+                </div>
+
+                <div class="row col-xs-12">
+
+                    <div>
+                            <strong>Research Funders</strong>
+                            <div class="fundingBody">
+                                    <div class="section no-top-padding wraptext">
+                                        Research Council of Finland
+                                        <div class="separator-small-space"></div>
+                                            Grant numbers:
+                                            354657, 345546
+                                    </div>
+                            </div>
+
+
+
+                        <strong>Publishing Option</strong>
+                        <p>
+                            Open access
+                        </p>
+
+                            <strong>User License</strong>
+                            <p>
+                                CC BY 4.0
+                            </p>
+
+                            <strong>Publishing Agreement</strong>
+                            <p>
+                            <ul>
+
+                                <li class="els-list-bullet">
+                                    I am one author signing on behalf of all co-authors of the manuscript and I am duly authorized to do so by all co-authors of the manuscript
+                                </li>
+
+                            </ul>
+                            </p>
+
+
+
+
+                    </div>
+
+                </div>
+
+
+
+
+
+
+
+
+
+                    <div class="row col-xs-12">
+                            <p>
+                                <h4><strong>Important information</strong></h4> <strong>Availability and sharing of your article</strong><br>Your article will be made immediately available for everyone to read, share and reuse in the ways defined by the <a href="https://7cqj1g8n.r.eu-west-1.awstrack.me/L0/https:%2F%2Fwww.elsevier.com%2Fen-gb%2Fabout%2Fpolicies-and-standards%2Fopen-access-licenses%2Fuser/1/010201a24fe502a1-e949fd29-8953-4786-8acf-08d10888213c-000000/i-tbGab5Hc5oqGQ5wYszKjmo6wY=473" target="_blank">Creative Commons end user license</a> you have selected. Author rights are separate and are described on <a href="https://7cqj1g8n.r.eu-west-1.awstrack.me/L0/https:%2F%2Fwww.elsevier.com%2Fabout%2Fpolicies-and-standards%2Fcopyright/1/010201a24fe502a1-e949fd29-8953-4786-8acf-08d10888213c-000000/sxPFpYGwgxeX9Dpz110d3sDkV6o=473" target="_blank">Elsevier’s copyright page</a>.</p> <p><strong>Institutional and funder agreements</strong></br>Any fees covered under agreements are subject to institution or funder approval.</p> <p><strong>Payment of open access fees</strong></br>Payment is your responsibility. If we invoice your institution and don’t receive payment, or if fees covered under agreements are not approved, we will reissue the invoice to you.</p> <p>You have agreed to the above and to the full <a href="https://7cqj1g8n.r.eu-west-1.awstrack.me/L0/https:%2F%2Fwww.elsevier.com%2Flegal%2Felsevier-website-terms-and-conditions%2Felsevier-terms-and-conditions-of-purchase-for-open-access-services/1/010201a24fe502a1-e949fd29-8953-4786-8acf-08d10888213c-000000/gXD7SbehnyjKAfx3UQbkcJl6w40=473" target="_blank">Elsevier terms and conditions of purchase for open access services</a>.</p>
+                            </p>
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div>
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-xs-10">
+                    <p>
+                        All content on this website: Copyright ©
+                        &nbsp;2026&nbsp;
+                         Elsevier B.V., its licensors, and contributors. All rights are reserved, including those for text and data mining, AI training, and similar technologies.
+                    </p>
+                </div>
+
+                <div class="col-xs-2">
+                    <a href="http://7cqj1g8n.r.eu-west-1.awstrack.me/L0/http:%2F%2Fwww.relx.com/1/010201a24fe502a1-e949fd29-8953-4786-8acf-08d10888213c-000000/NUMqku_mQcbMYEVN4c1O7tZPTvk=473" rel="nofollow">
+                        <img class="relx-logo" src="https://authors.elsevier.com/authorform/assets/static/img/relx_group.svg" alt="RELX Group Logo"/></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<img alt="" src="https://7cqj1g8n.r.eu-west-1.awstrack.me/I0/010201a24fe502a1-e949fd29-8953-4786-8acf-08d10888213c-000000/ot0NI3ctFUcrNO66kqTv2Yt8g3M=473" style="display: none; width: 1px; height: 1px;">
+</body>
+</html>
